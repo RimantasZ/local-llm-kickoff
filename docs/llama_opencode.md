@@ -50,7 +50,7 @@ Or Gemma4-12B:
 
 https://huggingface.co/unsloth/gemma-4-12b-it-GGUF?show_file_info=gemma-4-12b-it-UD-Q4_K_XL.gguf
 
-You can download directly with `curl`/`wget` from the model's Hugging Face page.
+You can download directly with `curl`/`wget` from the model's Hugging Face page and copy to `models` subfoler in `llama.cpp`.
 
 ---
 
@@ -60,7 +60,7 @@ You can download directly with `curl`/`wget` from the model's Hugging Face page.
 
 ```bash
 ./build/bin/llama-server \
-  --model ./models/qwen2.5-coder-7b-instruct-q4_k_m.gguf \
+  --model ./models/Qwen3.5-9B-UD-Q4_K_XL.gguf \
   --host 127.0.0.1 \
   --port 8080 \
   --ctx-size 8192 \
