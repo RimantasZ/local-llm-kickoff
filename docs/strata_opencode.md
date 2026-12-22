@@ -79,7 +79,7 @@ Download the model archive from the *link in meeting inviation*.
 Extract the archive to Strata model file location:
 
 ```sh
-mkdir -p ~/.local/share/strata/Strata-data/models && tar -xf qwen4-35b-a3b.tar -C .local/share/strata/Strata-data/models
+mkdir -p ~/.local/share/strata/Strata-data/models && tar -xf qwen4-35b-a3b.tar -C ~/.local/share/strata/Strata-data/models
 ```
 
 Start Strata using ``strata launch`` and follow same steps as in previous section, make sure location matches the one you extrated model files to.
