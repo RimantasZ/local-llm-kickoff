@@ -17,7 +17,7 @@ Link to repo: https://github.com/Niko1221/Strata
 ## Prerequisites
 
 * Apple Silicon Macbook Pro with at least 32gb of RAM (at least M1 pro or above) 
-* ~70-100GB of free disk space
+* ~100GB of free disk space
 * Cleanup most of RAM before the workshop by closing all whats not essential
 * Download model files in advance for the workshop (see link in invitation)
 
@@ -44,16 +44,19 @@ by the installer (normally `~/.local/bin/strata`) or add that folder to your she
 
 ## Running the Strata inference engine
 
-### Standalone
+### On your own
 
-If you are doing this excersize on your own, the best approach is to just start strata and let it set up everyhing:
+If you are doing this excersize on your own, the best approach is to just start strata and let it set up everyhing. 
+Depending on internet connection, it will take some time (40min to few hours), as it will download ~50gb of model data. 
+
+If you want to follow along in workshop, proceed to next section
 
 ```sh
 strata launch
 ```
 
 Select 'Setup from begining' and follow the steps - select model, model files location, context size:
-* Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf
+* Qwen4-35B-A3B-UD-IQ4_XS
 * default location
 * 128k context
 * no pictures (for now, will save RAM)
@@ -62,8 +65,62 @@ Select 'Setup from begining' and follow the steps - select model, model files lo
 * strata defaults
 * This computer only - bind to 127.0.0.1
 
-Let the strata to download the model files (~50gb, might take up to few hours depending on network speed), 
+Let the strata to download the model files (~50gb, might take up to few hours depending on network speed), and it will start the model, and display the dashboard.
 
 ### Part of workshop
 
+During workshop, downloading model data through strava is not an option, because
+* download will take too long
+* HuggingFace is likely to throttle the traffic if there are multiple downloads at the same time
 
+In this case, use a predownloaded model files.
+Download the model archive from the *link in meeting inviation*.
+
+Extract the archive to Strata model file location:
+
+```sh
+mkdir -p ~/.local/share/strata/Strata-data/models && tar -xf qwen4-35b-a3b.tar -C .local/share/strata/Strata-data/models
+```
+
+Start Strata using ``strata launch`` and follow same steps as in previous section, make sure location matches the one you extrated model files to.
+
+## Check the model
+
+You can open http://127.0.0.1:8080/ to check if model is working - there should be a chat client to query the model.
+
+## Install and setup OpenCode
+
+Install opencode with homebrew:
+
+```sh
+brew install opencode
+```
+
+Add following config to `~/.config/opencode/config.json`:
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "strata": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Strata (local)",
+      "options": {
+        "baseURL": "http://127.0.0.1:8080/v1"
+      },
+      "models": {
+        "qwen4-35b-a3b-ud-iq4_xs": {
+          "name": "qwen4-35b-a3b-ud-iq4_xs",
+          "modalities": { "input": ["image", "text"], "output": ["text"] },
+          "limit": {
+            "context": 131072,
+            "output": 16384
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+launch opencode using ``opencode`` from terminal, and use ctrl+p to change model, select "qwen4-35b-a3b-ud-iq4_xs" from the list

@@ -80,7 +80,7 @@ brew install opencode
 ```
 ### Global config – point opencode at the local server
 
-add folluwing config to `~/.config/opencode/config.json`
+add following config to `~/.config/opencode/config.json`
 
 ```json
 {
